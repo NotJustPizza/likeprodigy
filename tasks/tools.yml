@@ -1,0 +1,40 @@
+version: "3"
+
+vars:
+  TOOLS_APP_NAME: 'tools'
+  TOOLS_IMAGE: '{{.TOOLS_APP_NAME}}'
+
+includes:
+  _docker: reusable/_docker.yml
+  build:
+    taskfile: reusable/_build.yml
+    vars:
+      IMAGE: '{{.TOOLS_IMAGE}}'
+  deps:
+    taskfile: reusable/_poetry.yml
+    aliases: [ poetry, poe ]
+    vars:
+      IMAGE: '{{.TOOLS_IMAGE}}'
+      APP_NAME: '{{.TOOLS_APP_NAME}}'
+  terraform:
+    taskfile: reusable/_terraform.yml
+    aliases: [ tf ]
+    vars:
+      IMAGE: '{{.TOOLS_IMAGE}}'
+  pre-commit:
+    taskfile: reusable/_pre-commit.yml
+    aliases: [ pre ]
+    vars:
+      IMAGE: '{{.TOOLS_IMAGE}}'
+
+tasks:
+  black:
+    desc: Run black formatter
+    dir: ../
+    cmds:
+      - task: _docker:_run
+        vars:
+          ENTRYPOINT: black
+          IMAGE: '{{.TOOLS_IMAGE}}'
+          IMAGE_ARGS: .
+          IMAGE_WORKDIR: /mnt/project

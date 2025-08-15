@@ -1,0 +1,24 @@
+ci:
+  - .gitignore
+  - .github/**
+  - .pre-commit-config.yaml
+  - pre-commit-hook.sh
+  - docker/*
+  - Makefile
+
+infra:
+  - .terraform-version
+  - terraform/**
+
+docs:
+  - LICENSE
+  - README.md
+
+source:
+  - requirements.txt
+  - src/**
+
+tests:
+  - .tflint-version
+  - requirements_dev.txt
+  - tests/**

@@ -1,0 +1,28 @@
+version: "3"
+
+vars:
+  UI_APP_NAME: 'ui'
+  UI_IMAGE: '{{.UI_APP_NAME}}'
+  UI_DEV_IMAGE: '{{.UI_APP_NAME}}-dev'
+
+includes:
+  build:prod:
+    taskfile: reusable/_build.yml
+    vars:
+      IMAGE: '{{.UI_IMAGE}}'
+  build:dev:
+    taskfile: reusable/_build.yml
+    vars:
+      IMAGE: '{{.UI_DEV_IMAGE}}'
+  npm:
+    taskfile: reusable/_npm.yml
+    vars:
+      IMAGE: '{{.UI_DEV_IMAGE}}'
+      APP_NAME: '{{.UI_APP_NAME}}'
+
+tasks:
+  build:
+    desc: Build UI images
+    cmds:
+      - task: build:prod
+      - task: build:dev

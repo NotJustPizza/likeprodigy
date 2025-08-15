@@ -1,0 +1,29 @@
+version: "3"
+
+set: [pipefail]
+
+includes:
+  compose: tasks/reusable/_compose.yml
+  tools: tasks/tools.yml
+  api: tasks/api.yml
+  ui: tasks/ui.yml
+
+tasks:
+  build:
+    desc: Build all docker images
+    cmds:
+      - task: tools:build
+      - task: api:build
+      - task: ui:build
+  deps:show:
+    desc: Show all dependencies
+    cmds:
+      - task: tools:poetry:show
+      - task: api:poetry:show
+      - task: ui:npm:outdated
+  deps:update:
+    desc: Update all dependencies
+    cmds:
+      - task: api:poetry:update
+      - task: tools:poetry:update
+      - task: build

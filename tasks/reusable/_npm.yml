@@ -1,0 +1,35 @@
+version: "3"
+
+includes:
+  _docker: _docker.yml
+
+tasks:
+  _run_with_vars:
+    internal: true
+    vars:
+      UI_IMAGE: '{{or .UI_IMAGE (fail "Variable UI_IMAGE required")}}'
+    cmds:
+      - task: _docker:_run
+        vars:
+          ENTRYPOINT: npm
+          IMAGE: '{{.UI_IMAGE}}'
+          IMAGE_ARGS: '{{.IMAGE_ARGS}}'
+          IMAGE_WORKDIR: '/mnt/project/docker/ui'
+  install:
+    desc: Run npm install
+    cmds:
+      - task: _run_with_vars
+        vars:
+          IMAGE_ARGS: install --package-lock-only
+  outdated:
+    desc: Run npm outdated
+    cmds:
+      - task: _run_with_vars
+        vars:
+          IMAGE_ARGS: outdated
+  test:
+    desc: Run npm test
+    cmds:
+      - task: _run_with_vars
+        vars:
+          IMAGE_ARGS: test

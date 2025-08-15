@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "tools"
+version = "0.0.0"
+description = "tools"
+authors = [
+    "NotJustPizza"
+]
+
+[tool.poetry.dependencies]
+black = "~23.3.0"
+boto3 = "~1.26.131" # required by checkcov
+checkov = "~2.3.237"
+pip-licenses = "~4.3.2"
+pre-commit = "~3.3.2"
+python = "~3.11.3"
+
+[build-system]
+requires = ["poetry-core~=1.4"]
+build-backend = "poetry.core.masonry.api"

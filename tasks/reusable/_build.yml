@@ -1,0 +1,10 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Build docker image using bake
+    dir: ../
+    vars:
+      IMAGE: '{{or .IMAGE (fail "Variable IMAGE required")}}'
+    cmds:
+      - docker buildx bake {{.IMAGE}} --progress=tty

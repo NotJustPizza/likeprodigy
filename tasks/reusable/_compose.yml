@@ -1,0 +1,11 @@
+version: "3"
+
+tasks:
+  up:
+    desc: Run docker compose up
+    cmds:
+      - docker compose up --force-recreate --detach
+  down:
+    desc: Run docker compose down
+    cmds:
+      - docker compose down

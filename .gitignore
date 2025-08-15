@@ -1,0 +1,36 @@
+## Global
+# IDE files
+.idea
+# Cache
+.cache
+# Configuration vars
+.env
+.env*.local
+
+## Python
+# Cache
+__pycache__
+.pytest_cache
+.mypy_cache
+# Dependencies
+.venv
+
+## Terraform
+# Dependencies
+.terraform
+.terraform.lock.hcl
+# Configuration vars
+config.tfbackend
+config.tfvars
+
+## Node/JS
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# Typescript
+*.tsbuildinfo

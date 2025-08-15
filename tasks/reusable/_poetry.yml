@@ -1,0 +1,25 @@
+version: "3"
+
+includes:
+  _docker: _docker.yml
+
+tasks:
+  show:
+    desc: Run poetry show
+    cmds:
+      - task: _docker:_run
+        vars:
+          ENTRYPOINT: poetry
+          IMAGE_ARGS: show --outdated
+          IMAGE_WORKDIR: /opt/src
+
+  update:
+    desc: Run poetry update
+    vars:
+      APP_NAME: '{{or .APP_NAME (fail "Variable APP_NAME required")}}'
+    cmds:
+      - task: _docker:_run
+        vars:
+          ENTRYPOINT: poetry
+          IMAGE_ARGS: update --lock -v
+          IMAGE_WORKDIR: /mnt/project/docker/{{.APP_NAME}}

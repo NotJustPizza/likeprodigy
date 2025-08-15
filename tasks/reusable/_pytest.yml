@@ -1,0 +1,16 @@
+version: "3"
+
+includes:
+  _docker: _docker.yml
+
+tasks:
+  default:
+    desc: Run pytest
+    vars:
+      APP_NAME: '{{or .APP_NAME (fail "Variable APP_NAME required")}}'
+    cmds:
+      - task: _docker:_run
+        vars:
+          ENTRYPOINT: pytest
+          IMAGE_ARGS: . --verbose
+          IMAGE_WORKDIR: '/mnt/project/tests/unit/test_{{.APP_NAME}}'

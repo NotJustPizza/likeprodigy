@@ -1,0 +1,35 @@
+version: "3"
+
+vars:
+  API_APP_NAME: 'api'
+  API_IMAGE: '{{.API_APP_NAME}}'
+  API_DEV_IMAGE: '{{.API_APP_NAME}}-dev'
+
+includes:
+  build:prod:
+    taskfile: reusable/_build.yml
+    vars:
+      IMAGE: '{{.API_IMAGE}}'
+  build:dev:
+    taskfile: reusable/_build.yml
+    vars:
+      IMAGE: '{{.API_DEV_IMAGE}}'
+  poetry:
+    taskfile: reusable/_poetry.yml
+    aliases: [ poetry, poe ]
+    vars:
+      IMAGE: '{{.API_DEV_IMAGE}}'
+      APP_NAME: '{{.API_APP_NAME}}'
+  test:
+    taskfile: reusable/_pytest.yml
+    aliases: [ pytest ]
+    vars:
+      IMAGE: '{{.API_DEV_IMAGE}}'
+      APP_NAME: '{{.API_APP_NAME}}'
+
+tasks:
+  build:
+    desc: Build API images
+    cmds:
+      - task: build:prod
+      - task: build:dev
